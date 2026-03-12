@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>南京林业大学国旗护卫队 · 国旗法知识问答</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            background: #f5f2eb;
+            color: #1e2b3c;
+            padding: 20px 16px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 860px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 40px 40px 24px 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 6px 12px rgba(0, 20, 30, 0.1);
+            padding: 28px 24px 36px;
+            border: 1px solid #e6d9c8;
+        }
+        /* 标题区 */
+        .title-section {
+            text-align: center;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #b32d2d;
+            padding-bottom: 16px;
+        }
+        .title-section h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #8b1e1e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .title-section h1 span {
+            background: #d4a373;
+            color: #2f1d0e;
+            font-size: 1rem;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .subhead {
+            color: #4e3e2e;
+            font-size: 1.1rem;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .subhead .flag-emblem {
+            background: #c94f4f;
+            color: #ffd966;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        /* 控制栏 */
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 20px 0 28px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: white;
+            border: 1.5px solid #b48b5a;
+            color: #4a3722;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 12px 28px;
+            border-radius: 48px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary {
+            background: #8b1e1e;
+            border-color: #6b1616;
+            color: #f9e9d2;
+            box-shadow: 0 6px 0 #521010;
+        }
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #521010;
+        }
+        .btn-outline {
+            background: #fffbf5;
+            border-color: #a0714b;
+            color: #3b2c1b;
+        }
+        .btn-outline:active {
+            background: #ede3d6;
+            transform: scale(0.98);
+        }
+        /* 卡片计数器 */
+        .stats {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #735e46;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #cbb295;
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .badge {
+            background: #caccb9;
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #1f3a2f;
+            font-weight: 500;
+        }
+        /* 卡片 */
+        .card {
+            background: #ffffffd9;
+            border-radius: 28px;
+            padding: 18px 20px 20px 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 14px rgba(100, 70, 40, 0.08);
+            border-left: 6px solid #c42f2f;
+            transition: all 0.15s;
+            backdrop-filter: blur(2px);
+        }
+        .card:hover {
+            box-shadow: 0 12px 22px rgba(150, 70, 30, 0.1);
+            background: #fffffffc;
+        }
+        .question-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .q-num {
+            background: #b32d2d;
+            color: #fbe9d2;
+            width: 34px;
+            height: 34px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 0 #6d1c1c;
+        }
+        .question-text {
+            font-weight: 620;
+            font-size: 1.2rem;
+            line-height: 1.4;
+            color: #1f2c39;
+        }
+        .answer {
+            background: #f2ebe1;
+            margin-top: 16px;
+            padding: 18px 18px 16px;
+            border-radius: 24px;
+            border-left: 5px solid #d4a15b;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #1f3a4c;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .answer p {
+            margin-bottom: 8px;
+        }
+        .answer ul {
+            margin: 8px 0 4px 20px;
+        }
+        .hidden {
+            display: none;
+        }
+        .btn-answer {
+            background: none;
+            border: 1.8px solid #9b7b5e;
+            color: #4f3c2a;
+            font-size: 0.95rem;
+            font-weight: 570;
+            padding: 8px 22px;
+            border-radius: 40px;
+            margin-top: 14px;
+            margin-left: 6px;
+            cursor: pointer;
+            transition: 0.15s;
+            background: #fefcf8;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .btn-answer:hover {
+            background: #d9c6b0;
+            border-color: #785e44;
+            color: #1d130b;
+        }
+        .btn-answer:active {
+            background: #c0a78b;
+            transform: scale(0.97);
+        }
+        /* 脚注 */
+        .footer-note {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #806d58;
+            border-top: 1px dashed #bc9f82;
+            padding-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .footer-note a {
+            color: #96400e;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted;
+        }
+        .small-legal {
+            font-size: 0.85rem;
+            color: #9b826a;
+        }
+        @media (max-width: 500px) {
+            .container { padding: 16px 16px 24px; }
+            .title-section h1 { font-size: 1.8rem; }
+            .q-num { width: 30px; height: 30px; font-size: 1rem; }
+            .question-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="title-section">
+        <h1>
+            ⭐ 南京林业大学国旗护卫队 · 知识问答 ⭐
+            <span>国旗法专题</span>
+        </h1>
+        <div class="subhead">
+            <span class="flag-emblem">🇨🇳 五星红旗</span>
+            <span>｜ 信仰 ｜ 责任 ｜ 笃行 ｜ 传承</span>
+        </div>
+    </div>
+
+    <!-- 全局控制按钮组 -->
+    <div class="action-bar">
+        <button class="btn btn-primary" id="showAllBtn">🔽 展开所有答案</button>
+        <button class="btn btn-outline" id="hideAllBtn">🔼 收起所有答案</button>
+    </div>
+
+    <!-- 题目动态渲染区域 -->
+    <div class="stats">
+        <span class="badge" id="questionCount"></span>
+        <span>⭐ 点击卡片按钮可查看答案</span>
+    </div>
+    <div id="questionsContainer"></div>
+
+    <!-- 脚注说明 -->
+    <div class="footer-note">
+        <div>🇨🇳 本问答依据《中华人民共和国国旗法》（2020修订）及相关规范整理，供国旗护卫队学习使用。</div>
+        <div class="small-legal">✧ 如有疑义请以最新法律法规为准 ｜ 守护国旗尊严 人人有责 ✧</div>
+        <div style="margin-top: 6px;">⚑ 知识点包括：国旗制法、升降礼仪、下半旗规定、法律责任等 ⚑</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ----- 题目数据（共20题，涵盖国旗法核心内容）-----
+        const questions = [
+            { q: "中华人民共和国国旗的旗面长宽比例是多少？", a: "长宽比为3:2。" },
+            { q: "国旗上的大五角星象征什么？", a: "中国共产党" },
+            { q: "国旗上的四颗小五角星象征什么？", a: "四颗小五角星分别象征工人阶级、农民阶级、城市小资产阶级和民族资产阶级。" },
+            { q: "国旗的红色和黄色分别象征什么？", a: "红色象征革命，黄色象征光明。" },
+            { q: "中华人民共和国国旗的设计者是谁？", a: "曾联松" },
+            { q: "根据《国旗法》，哪些情形的国旗不得升挂？", a: "不得升挂破损、污损、褪色或者不合规格的国旗，也不得倒挂、倒插或者以其他有损国旗尊严的方式悬挂。" },
+            { q: "在升国旗的过程中，应当（  ）升起，且须将国旗升至（  ）", a: "徐徐；杆顶" },
+            { q: "下半旗时，国旗降至旗顶与杆顶之间距离为旗杆全长的（ ）处；降下时，应当（    ）", a: "三分之一处；先将国旗升至杆顶，然后再降下。" },
+            { q: "国旗上的四颗小五角星各有一个角尖正对大星中心，有什么寓意？", a: "象征共产党领导下的革命人民大团结。" },
+            { q: "升挂国旗时，如果与其他旗帜同时升挂，应当将国旗置于（    ）", a: "中心、较高或者突出的位置。" },
+            { q: "全日制中小学除假期外，应当多久升挂一次国旗？", a: "除寒假、暑假和休息日外，应当每日升挂国旗。" },
+            { q: "在举行升旗仪式时，奏唱国歌，在场人员应当怎么做？", a: "在场人员应当面向国旗肃立，行注目礼或者按照规定要求敬礼，不得有损害国旗尊严的行为。" },
+            { q: "故意以焚烧、毁损、涂划、玷污、践踏等方式侮辱国旗的，情节较轻的，由公安机关处以（   ）以下拘留；构成犯罪的，依法追究（  ）责任。", a: "十五日；刑事。" },
+            { q: "天安门广场每天升国旗的时间是根据什么确定的？", a: "根据北京地区的日出日落时间确定。" },
+            { q: "国旗的通用尺度有几种？哪一种尺寸最大？", a: "五种（1号、2号、3号、4号、5号）：1号（长288cm，高192cm）。" },
+            { q: "国旗旗面包括白色的旗杆套吗？它的作用是什么？", a: "不包括；白色旗杆套是为了固定和区别于旗杆。" },
+            { q: "哪些场所应当每日升挂国旗？请至少列举三个。", a: "北京天安门广场、新华门；全国人大常委会、国务院、中央军委、最高人民法院、最高人民检察院；外交部；出境入境的机场、港口、火车站等主要口岸；边防海防哨所；全日制学校（除假期外）等。" },
+            { q: "废旧国旗应（  ）处理，不得随意丢弃", a: "回收。" },
+            { q: "国庆节、国际劳动节、元旦、春节和（     ）等重要节日、纪念日，各级国家机关、各人民团体以及大型广场、公园等公共活动场所应当升挂国旗", a: "国家宪法日。" },
+            { q: "《中华人民共和国国旗法》自（）起施行", a: "1990年10月1日。" }
+        ];
+
+        // 获取容器
+        const container = document.getElementById('questionsContainer');
+        const countSpan = document.getElementById('questionCount');
+
+        // 渲染所有卡片
+        function renderQuestions() {
+            let htmlStr = '';
+            questions.forEach((item, index) => {
+                const num = index + 1;
+                const answerHtml = item.a.replace(/\n/g, '<br>');
+                htmlStr += `
+                    <div class="card" data-idx="${index}">
+                        <div class="question-header">
+                            <span class="q-num">${num}</span>
+                            <span class="question-text">${item.q}</span>
+                        </div>
+                        <button class="btn-answer toggle-answer">🔍 显示答案</button>
+                        <div class="answer hidden">${answerHtml}</div>
+                    </div>
+                `;
+            });
+            container.innerHTML = htmlStr;
+            countSpan.innerText = `📚 共 ${questions.length} 个知识点`;
+
+            // 为每个卡片内的按钮绑定单独切换事件
+            const toggleButtons = document.querySelectorAll('.toggle-answer');
+            toggleButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const card = this.closest('.card');
+                    const answerDiv = card.querySelector('.answer');
+                    answerDiv.classList.toggle('hidden');
+                    const isHidden = answerDiv.classList.contains('hidden');
+                    this.textContent = isHidden ? '🔍 显示答案' : '📖 隐藏答案';
+                });
+            });
+        }
+
+        // 显示全部答案
+        function showAllAnswers() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const answer = card.querySelector('.answer');
+                const btn = card.querySelector('.toggle-answer');
+                if (answer.classList.contains('hidden')) {
+                    answer.classList.remove('hidden');
+                    btn.textContent = '📖 隐藏答案';
+                } else {
+                    btn.textContent = '📖 隐藏答案';
+                }
+            });
+        }
+
+        // 收起全部答案
+        function hideAllAnswers() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const answer = card.querySelector('.answer');
+                const btn = card.querySelector('.toggle-answer');
+                if (!answer.classList.contains('hidden')) {
+                    answer.classList.add('hidden');
+                    btn.textContent = '🔍 显示答案';
+                } else {
+                    btn.textContent = '🔍 显示答案';
+                }
+            });
+        }
+
+        // 初始化渲染
+        renderQuestions();
+
+        // 绑定全局按钮
+        const showAllBtn = document.getElementById('showAllBtn');
+        const hideAllBtn = document.getElementById('hideAllBtn');
+
+        showAllBtn.addEventListener('click', showAllAnswers);
+        hideAllBtn.addEventListener('click', hideAllAnswers);
+    })();
+</script>
+</body>
+</html>
